@@ -1,0 +1,3084 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="KTE Hub">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#000000">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%2300a3ff'/><text y='75' x='50' text-anchor='middle' font-size='80' fill='white'>⚡</text></svg>">
+    <link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiS1RFIEh1YiAtIFByaXZhdGUiLCJzaG9ydF9uYW1lIjoiS1RFIEh1YiIsImRlc2NyaXB0aW9uIjoiUHJpdmF0ZSBQcm9qZWt0IE1hbmFnZW1lbnQgJiBUcmF2ZWwgRXhwZW5zZXMiLCJzdGFydF91cmwiOiIuIiwiZGlzcGxheSI6InN0YW5kYWxvbmUiLCJiYWNrZ3JvdW5kX2NvbG9yIjoiIzAwMDAwMCIsInRoZW1lX2NvbG9yIjoiIzAwMDAwMCIsIm9yaWVudGF0aW9uIjoicG9ydHJhaXQiLCJpY29ucyI6W3sic3JjIjoiZGF0YTppbWFnZS9zdmcreG1sLCUzQ3N2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAxMDAgMTAwJyUzRSUzQ3JlY3Qgd2lkdGg9JzEwMCcgaGVpZ2h0PScxMDAnIGZpbGw9JyUyMzAwYTNmZicvJTNFJTNDdGV4dCB5PSc3NScgeD0nNTAnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGZvbnQtc2l6ZT0nODAnIGZpbGw9J3doaXRlJyUzRSVFMiU5QSVBMSUzQy90ZXh0JTNFJTNDL3N2ZyUzRSIsInNpemVzIjoiNTEyeDUxMiIsInR5cGUiOiJpbWFnZS9zdmcreG1sIiwicHVycG9zZSI6ImFueSBtYXNrYWJsZSJ9XX0=">
+    <title>KTE Hub - Private</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --bg-primary: #000000;
+            --bg-secondary: #0a0a0a;
+            --bg-tertiary: #141414;
+            --border-primary: #1f1f1f;
+            --border-accent: #2a2a2a;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --text-tertiary: #606060;
+            --accent-blue: #00a3ff;
+            --accent-purple: #7c3aed;
+            --accent-green: #10b981;
+            --accent-red: #ef4444;
+            --accent-yellow: #f59e0b;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            user-select: none;
+            overscroll-behavior: none;
+            /* iOS Safe Area */
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: env(safe-area-inset-bottom);
+            padding-left: env(safe-area-inset-left);
+            padding-right: env(safe-area-inset-right);
+        }
+
+        /* iOS Scroll momentum */
+        .modal-content, #commentsContainer, #partnersListManage, #partnersList, #receiptsGrid {
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* Better touch targets */
+        .btn, .project-card, .stat-card, .task-item, .floating-action {
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        /* Disable iOS zoom on inputs */
+        input, select, textarea {
+            font-size: 16px !important;
+        }
+
+        .header {
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-primary);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            max-width: 1800px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .user-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.5rem 1rem;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-primary);
+            border-radius: 12px;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .user-badge:hover {
+            border-color: var(--border-accent);
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        .container {
+            max-width: 1800px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .dashboard-header {
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-title {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+        }
+
+        .dashboard-subtitle {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-primary);
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            border-color: var(--border-accent);
+            transform: translateY(-2px);
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .stat-change {
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .stat-change.positive {
+            color: var(--accent-green);
+        }
+
+        .stat-change.negative {
+            color: var(--accent-red);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .project-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-primary);
+            border-radius: 16px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+        }
+
+        .project-card:hover {
+            border-color: var(--border-accent);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 32px rgba(0, 163, 255, 0.1);
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .project-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        .project-status {
+            padding: 0.25rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .project-status.active {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--accent-green);
+        }
+
+        .project-status.pending {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--accent-yellow);
+        }
+
+        .project-progress {
+            margin: 1rem 0;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: var(--bg-tertiary);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+            transition: width 0.5s ease;
+        }
+
+        .project-team {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .team-avatars {
+            display: flex;
+            margin-right: auto;
+        }
+
+        .team-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            border: 2px solid var(--bg-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-left: -8px;
+        }
+
+        .team-avatar:first-child {
+            margin-left: 0;
+        }
+
+        .project-meta {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.875rem;
+            color: var(--text-tertiary);
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-primary);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn:hover {
+            border-color: var(--border-accent);
+            background: var(--bg-secondary);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            border: none;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        .floating-action {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 8px 32px rgba(0, 163, 255, 0.3);
+            transition: all 0.3s;
+            z-index: 100;
+        }
+
+        .floating-action:hover {
+            transform: scale(1.1) rotate(90deg);
+        }
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 2rem;
+        }
+
+        .modal-content {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-primary);
+            border-radius: 24px;
+            padding: 2rem;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .close-btn {
+            width: 32px;
+            height: 32px;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-primary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--text-secondary);
+            font-size: 1.25rem;
+        }
+
+        .close-btn:hover {
+            border-color: var(--border-accent);
+            color: var(--text-primary);
+        }
+
+        .input {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-primary);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 0.875rem;
+            font-family: 'Inter', sans-serif;
+            margin-bottom: 1rem;
+            transition: all 0.2s;
+        }
+
+        .input:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(0, 163, 255, 0.1);
+        }
+
+        .input::placeholder {
+            color: var(--text-tertiary);
+        }
+
+        textarea.input {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .task-board {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .task-column {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-primary);
+            border-radius: 16px;
+            padding: 1.5rem;
+        }
+
+        .column-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-primary);
+        }
+
+        .column-title {
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .column-count {
+            padding: 0.25rem 0.75rem;
+            background: var(--bg-tertiary);
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .task-item {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-primary);
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .task-item:hover {
+            border-color: var(--border-accent);
+            transform: translateX(4px);
+        }
+
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.75rem;
+        }
+
+        .task-title {
+            font-weight: 500;
+            flex: 1;
+            line-height: 1.5;
+        }
+
+        .task-priority {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-left: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .task-priority.high {
+            background: var(--accent-red);
+        }
+
+        .task-priority.medium {
+            background: var(--accent-yellow);
+        }
+
+        .task-priority.low {
+            background: var(--accent-green);
+        }
+
+        .task-meta {
+            display: flex;
+            gap: 0.75rem;
+            font-size: 0.75rem;
+            color: var(--text-tertiary);
+            align-items: center;
+        }
+
+        .task-assignee {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .assignee-avatar {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .comments-section {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-primary);
+        }
+
+        .comment {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-primary);
+            border-radius: 8px;
+            padding: 0.75rem;
+            margin-bottom: 0.75rem;
+            font-size: 0.875rem;
+        }
+
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .comment-author {
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .comment-time {
+            font-size: 0.75rem;
+            color: var(--text-tertiary);
+        }
+
+        .comment-text {
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            width: 18px;
+            height: 18px;
+            background: var(--accent-red);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.65rem;
+            font-weight: 700;
+            border: 2px solid var(--bg-secondary);
+        }
+
+        .toast {
+            position: fixed;
+            top: 5rem;
+            right: 2rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-primary);
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            animation: slideIn 0.3s ease-out;
+            z-index: 3000;
+            min-width: 320px;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .toast-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .toast-icon.success {
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .toast-icon.info {
+            background: rgba(0, 163, 255, 0.1);
+        }
+
+        .toast-icon.warning {
+            background: rgba(245, 158, 11, 0.1);
+        }
+
+        .toast-content {
+            flex: 1;
+        }
+
+        .toast-title {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .toast-message {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .workload-chart {
+            display: grid;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .workload-bar {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .workload-name {
+            width: 120px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .workload-progress {
+            flex: 1;
+            height: 32px;
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .workload-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.875rem;
+            font-weight: 600;
+            transition: width 0.5s ease;
+        }
+
+        .workload-count {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            min-width: 40px;
+            text-align: right;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 1rem;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .dashboard-title {
+                font-size: 1.5rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .task-board {
+                grid-template-columns: 1fr;
+            }
+
+            .floating-action {
+                bottom: 1rem;
+                right: 1rem;
+            }
+        }
+
+        select.input {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23a0a0a0' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            padding-right: 3rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-tertiary);
+        }
+
+        .empty-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        .empty-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+        }
+
+        .live-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent-green);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        .privacy-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 0.75rem;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 8px;
+            font-size: 0.75rem;
+            color: var(--accent-green);
+        }
+
+        .install-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-primary);
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            z-index: 1001;
+            box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.5);
+        }
+
+        .install-banner-content {
+            flex: 1;
+        }
+
+        .install-banner-title {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .install-banner-text {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .install-tutorial {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 3000;
+            padding: 1rem;
+        }
+
+        .tutorial-content {
+            background: var(--bg-secondary);
+            border: 2px solid var(--accent-blue);
+            border-radius: 24px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 0 60px rgba(0, 163, 255, 0.3);
+        }
+
+        .tutorial-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .tutorial-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .tutorial-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .tutorial-subtitle {
+            color: var(--text-secondary);
+        }
+
+        .tutorial-steps {
+            margin: 2rem 0;
+        }
+
+        .tutorial-step {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-primary);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s;
+        }
+
+        .tutorial-step:hover {
+            border-color: var(--accent-blue);
+            transform: translateX(4px);
+        }
+
+        .step-number {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-right: 0.75rem;
+        }
+
+        .step-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .step-description {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-left: 2.5rem;
+        }
+
+        .step-visual {
+            background: rgba(0, 163, 255, 0.1);
+            border: 1px solid rgba(0, 163, 255, 0.3);
+            border-radius: 12px;
+            padding: 1rem;
+            margin: 1rem 0 0 2.5rem;
+            font-size: 0.875rem;
+            text-align: center;
+        }
+
+        .browser-detection {
+            background: var(--bg-tertiary);
+            border: 2px solid var(--accent-green);
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .browser-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .tutorial-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.5;
+                transform: scale(0.8);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">⚡</div>
+                <span>Project Hub</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <div class="privacy-badge">
+                    <span>🔒</span>
+                    <span>Privat</span>
+                </div>
+                <button class="btn btn-small" onclick="showInstallTutorial()" style="background: rgba(0, 163, 255, 0.1); border-color: rgba(0, 163, 255, 0.3); color: var(--accent-blue);">
+                    <span>❓</span>
+                    <span>Hilfe</span>
+                </button>
+                <div class="user-badge" onclick="showUserSettings()">
+                    <div class="user-avatar" id="userAvatar">?</div>
+                    <span id="userName">Benutzer</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Dashboard View -->
+        <div id="dashboardView">
+            <div class="dashboard-header">
+                <h1 class="dashboard-title">Projekt-Übersicht</h1>
+                <p class="dashboard-subtitle">Alle Ihre privaten Projekte und Aufgaben auf einen Blick</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Aktive Projekte</div>
+                    <div class="stat-value" id="activeProjects">0</div>
+                    <div class="stat-change positive">
+                        <span>↗</span>
+                        <span>+2 diese Woche</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Offene Aufgaben</div>
+                    <div class="stat-value" id="openTasks">0</div>
+                    <div class="stat-change">
+                        <span>→</span>
+                        <span>Stabil</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Heute erledigt</div>
+                    <div class="stat-value" id="completedToday">0</div>
+                    <div class="stat-change positive">
+                        <span>↗</span>
+                        <span>+12 seit gestern</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Team-Mitglieder</div>
+                    <div class="stat-value" id="teamMembers">0</div>
+                </div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h2 style="font-size: 1.5rem; font-weight: 600;">Projekte</h2>
+                <button class="btn btn-primary" onclick="showNewProjectModal()">
+                    <span>+</span>
+                    <span>Neues Projekt</span>
+                </button>
+            </div>
+
+            <div class="projects-grid" id="projectsGrid"></div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; margin: 3rem 0 1.5rem 0;">
+                <h2 style="font-size: 1.5rem; font-weight: 600;">Reiseabrechnung</h2>
+                <button class="btn btn-primary" onclick="showNewTripModal()">
+                    <span>+</span>
+                    <span>Neue Reise</span>
+                </button>
+            </div>
+
+            <div class="projects-grid" id="tripsGrid"></div>
+        </div>
+
+        <!-- Project Detail View -->
+        <div id="projectDetailView" class="hidden">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <div>
+                    <button class="btn" onclick="goToDashboard()">
+                        <span>←</span>
+                        <span>Zurück</span>
+                    </button>
+                </div>
+                <div style="display: flex; gap: 1rem;">
+                    <button class="btn" onclick="showWorkloadModal()">
+                        <span>📊</span>
+                        <span>Arbeitslast</span>
+                    </button>
+                    <button class="btn btn-primary" onclick="showNewTaskModal()">
+                        <span>+</span>
+                        <span>Neue Aufgabe</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="project-card" style="margin-bottom: 2rem;">
+                <div class="project-header">
+                    <div>
+                        <h2 class="project-title" id="projectDetailTitle">Projekt</h2>
+                        <p style="color: var(--text-secondary); margin-top: 0.5rem;" id="projectDetailDesc"></p>
+                    </div>
+                    <div class="project-status active" id="projectDetailStatus">Aktiv</div>
+                </div>
+                <div class="project-progress">
+                    <div class="progress-label">
+                        <span>Fortschritt</span>
+                        <span id="projectDetailProgress">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="projectDetailProgressBar" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="project-team">
+                    <div class="team-avatars" id="projectDetailTeam"></div>
+                    <div class="project-meta">
+                        <span id="projectDetailTaskCount">0 Aufgaben</span>
+                        <span>•</span>
+                        <span id="projectDetailCommentCount">0 Kommentare</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="task-board" id="taskBoard"></div>
+        </div>
+
+        <!-- Trip Detail View -->
+        <div id="tripDetailView" class="hidden">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <button class="btn" onclick="goToDashboard()">
+                    <span>←</span>
+                    <span>Zurück</span>
+                </button>
+                <div style="display: flex; gap: 1rem;">
+                    <button class="btn btn-primary" onclick="showAddReceiptModal()">
+                        <span>+</span>
+                        <span>Beleg hinzufügen</span>
+                    </button>
+                    <button class="btn" onclick="showPartnersModal()">
+                        <span>👥</span>
+                        <span>Geschäftspartner</span>
+                    </button>
+                    <button class="btn" onclick="showEndTripModal()">
+                        <span>✓</span>
+                        <span>Reise beenden</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="stat-card" style="margin-bottom: 2rem;">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem;">
+                    <div>
+                        <h2 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem;" id="tripDetailTitle">Geschäftsreise</h2>
+                        <div style="color: var(--text-secondary); font-size: 0.875rem;">
+                            <div>📍 <span id="tripDetailLocation">-</span></div>
+                            <div>🕐 <span id="tripDetailTime">-</span></div>
+                        </div>
+                    </div>
+                    <div class="project-status active">Aktiv</div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
+                    <div>
+                        <div style="color: var(--text-secondary); font-size: 0.75rem; margin-bottom: 0.5rem;">BELEGE</div>
+                        <div style="font-size: 1.5rem; font-weight: 700;" id="tripReceiptCount">0</div>
+                    </div>
+                    <div>
+                        <div style="color: var(--text-secondary); font-size: 0.75rem; margin-bottom: 0.5rem;">NETTO</div>
+                        <div style="font-size: 1.5rem; font-weight: 700;" id="tripNettoTotal">0€</div>
+                    </div>
+                    <div>
+                        <div style="color: var(--text-secondary); font-size: 0.75rem; margin-bottom: 0.5rem;">GESAMT</div>
+                        <div style="font-size: 1.5rem; font-weight: 700;" id="tripBruttoTotal">0€</div>
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">
+                Belege (<span id="tripReceiptListCount">0</span>)
+            </h3>
+            <div id="receiptsGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem;"></div>
+
+            <div id="emptyReceipts" class="empty-state hidden">
+                <div class="empty-icon">📄</div>
+                <div class="empty-title">Keine Belege</div>
+                <p>Fügen Sie Ihren ersten Beleg hinzu</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="floating-action" onclick="showQuickAdd()">+</div>
+
+    <!-- New Project Modal -->
+    <div id="newProjectModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Neues Projekt</h3>
+                <button class="close-btn" onclick="hideNewProjectModal()">×</button>
+            </div>
+            <input type="text" id="projectName" class="input" placeholder="Projektname">
+            <textarea id="projectDescription" class="input" placeholder="Beschreibung (optional)"></textarea>
+            <input type="text" id="projectLeader" class="input" placeholder="Projektleiter">
+            <button class="btn btn-primary" style="width: 100%;" onclick="createProject()">
+                <span>✓</span>
+                <span>Projekt erstellen</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- New Task Modal -->
+    <div id="newTaskModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Neue Aufgabe</h3>
+                <button class="close-btn" onclick="hideNewTaskModal()">×</button>
+            </div>
+            <textarea id="taskTitle" class="input" placeholder="Aufgabenbeschreibung"></textarea>
+            <input type="text" id="taskAssignee" class="input" placeholder="Zugewiesen an">
+            <select id="taskPriority" class="input">
+                <option value="low">Niedrige Priorität</option>
+                <option value="medium" selected>Mittlere Priorität</option>
+                <option value="high">Hohe Priorität</option>
+            </select>
+            <select id="taskStatus" class="input">
+                <option value="todo">To Do</option>
+                <option value="in-progress">In Bearbeitung</option>
+                <option value="review">Review</option>
+                <option value="done">Erledigt</option>
+            </select>
+            <button class="btn btn-primary" style="width: 100%;" onclick="createTask()">
+                <span>✓</span>
+                <span>Aufgabe erstellen</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Task Detail Modal -->
+    <div id="taskDetailModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Aufgaben-Details</h3>
+                <button class="close-btn" onclick="hideTaskDetailModal()">×</button>
+            </div>
+            <div style="margin-bottom: 1.5rem;">
+                <div class="task-title" style="font-size: 1.125rem; margin-bottom: 1rem;" id="taskDetailTitle"></div>
+                <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+                    <select id="taskDetailStatus" class="input" style="flex: 1;" onchange="updateTaskStatus()">
+                        <option value="todo">To Do</option>
+                        <option value="in-progress">In Bearbeitung</option>
+                        <option value="review">Review</option>
+                        <option value="done">Erledigt</option>
+                    </select>
+                    <select id="taskDetailPriority" class="input" style="flex: 1;" onchange="updateTaskPriority()">
+                        <option value="low">Niedrig</option>
+                        <option value="medium">Mittel</option>
+                        <option value="high">Hoch</option>
+                    </select>
+                </div>
+                <div class="task-meta" style="padding: 1rem; background: var(--bg-tertiary); border-radius: 8px;">
+                    <div class="task-assignee">
+                        <div class="assignee-avatar" id="taskDetailAssigneeAvatar"></div>
+                        <span id="taskDetailAssignee"></span>
+                    </div>
+                    <span>•</span>
+                    <span id="taskDetailDate"></span>
+                </div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <h4 style="font-size: 1rem; font-weight: 600;">Kommentare</h4>
+                <span style="color: var(--text-tertiary); font-size: 0.875rem;" id="commentCount">0</span>
+            </div>
+            
+            <div id="commentsContainer" style="max-height: 300px; overflow-y: auto; margin-bottom: 1rem;"></div>
+            
+            <div style="display: flex; gap: 0.75rem;">
+                <input type="text" id="commentAuthor" class="input" placeholder="Dein Name" style="flex: 0.3;">
+                <input type="text" id="commentText" class="input" placeholder="Kommentar schreiben..." style="flex: 1;">
+                <button class="btn btn-primary" onclick="addComment()">
+                    <span>💬</span>
+                </button>
+            </div>
+
+            <div style="display: flex; gap: 0.75rem; margin-top: 1.5rem;">
+                <button class="btn" style="flex: 1;" onclick="deleteTask()">
+                    <span>🗑️</span>
+                    <span>Löschen</span>
+                </button>
+                <button class="btn btn-primary" style="flex: 1;" onclick="hideTaskDetailModal()">
+                    <span>✓</span>
+                    <span>Fertig</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Workload Modal -->
+    <div id="workloadModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Arbeitslast-Verteilung</h3>
+                <button class="close-btn" onclick="hideWorkloadModal()">×</button>
+            </div>
+            <div class="workload-chart" id="workloadChart"></div>
+        </div>
+    </div>
+
+    <!-- User Settings Modal -->
+    <div id="userSettingsModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Benutzer-Einstellungen</h3>
+                <button class="close-btn" onclick="hideUserSettings()">×</button>
+            </div>
+            <input type="text" id="settingsUserName" class="input" placeholder="Dein Name">
+            <label style="display: flex; align-items: center; gap: 0.75rem; padding: 1rem; background: var(--bg-tertiary); border-radius: 12px; margin-bottom: 1rem; cursor: pointer;">
+                <input type="checkbox" id="notificationsEnabled" checked>
+                <span>Push-Benachrichtigungen aktivieren</span>
+            </label>
+            <button class="btn btn-primary" style="width: 100%;" onclick="saveUserSettings()">
+                <span>✓</span>
+                <span>Speichern</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- New Trip Modal -->
+    <div id="newTripModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Neue Geschäftsreise</h3>
+                <button class="close-btn" onclick="hideNewTripModal()">×</button>
+            </div>
+            <input type="text" id="tripName" class="input" placeholder="Reisename">
+            <input type="text" id="tripDestination" class="input" placeholder="Zielort">
+            <button class="btn btn-primary" style="width: 100%;" onclick="createTrip()">
+                <span>✓</span>
+                <span>Reise starten</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Add Receipt Modal -->
+    <div id="addReceiptModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Beleg hinzufügen</h3>
+                <button class="close-btn" onclick="hideAddReceiptModal()">×</button>
+            </div>
+
+            <input type="file" id="receiptFile" accept="image/*,.pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" onchange="handleFileUpload(event)" style="display: none;">
+            
+            <button class="btn btn-secondary" onclick="document.getElementById('receiptFile').click()" style="width: 100%; margin-bottom: 1rem;">
+                <span>📁</span>
+                <span id="fileButtonText">Datei auswählen (Foto, PDF, Word)</span>
+            </button>
+
+            <div id="filePreviewContainer" class="hidden" style="position: relative; margin-bottom: 1rem;">
+                <div id="filePreview" style="width: 100%; min-height: 200px; border-radius: 12px; border: 1px solid var(--border-primary); background: var(--bg-tertiary); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;">
+                </div>
+                <div id="processingOverlay" style="position: absolute; inset: 0; background: rgba(0, 0, 0, 0.8); display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 12px; color: var(--text-primary); font-size: 0.875rem;" class="hidden">
+                    <div style="border: 3px solid rgba(0, 163, 255, 0.2); border-top: 3px solid var(--accent-blue); border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin-bottom: 0.5rem;"></div>
+                    <div>Verarbeite Dokument...</div>
+                </div>
+            </div>
+
+            <div id="extractedDataContainer" class="hidden">
+                <input type="text" id="receiptVendor" class="input" placeholder="Händler/Restaurant">
+                <input type="number" id="receiptAmount" class="input" placeholder="Betrag (€)" step="0.01">
+                <input type="date" id="receiptDate" class="input">
+                <input type="text" id="receiptLocation" class="input" placeholder="Ort">
+                
+                <select id="receiptCategory" class="input" onchange="handleCategoryChange()">
+                    <option value="transport">Transport</option>
+                    <option value="unterkunft">Unterkunft</option>
+                    <option value="bewirtung">Bewirtung</option>
+                    <option value="tanken">Tanken</option>
+                    <option value="geschenk">Geschenk</option>
+                    <option value="sonstige">Sonstiges</option>
+                </select>
+
+                <select id="receiptVAT" class="input">
+                    <option value="19">19% MwSt</option>
+                    <option value="7">7% MwSt</option>
+                    <option value="0">0% MwSt</option>
+                </select>
+
+                <div id="partnersSection" class="hidden">
+                    <button class="btn btn-secondary" onclick="showPartnerSelectionModal()" style="width: 100%; margin-bottom: 0.75rem;">
+                        <span>👥</span>
+                        <span>Geschäftspartner auswählen</span>
+                    </button>
+                    <div id="selectedPartnersList"></div>
+                </div>
+
+                <button class="btn btn-primary" style="width: 100%;" onclick="saveReceipt()">
+                    <span>💾</span>
+                    <span>Speichern</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Partners Management Modal -->
+    <div id="partnersModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Geschäftspartner</h3>
+                <button class="close-btn" onclick="hidePartnersModal()">×</button>
+            </div>
+
+            <div style="font-size: 0.875rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 0.75rem; text-transform: uppercase;">Partner hinzufügen</div>
+            <input type="text" id="newPartnerName" class="input" placeholder="Name *">
+            <input type="text" id="newPartnerCompany" class="input" placeholder="Firma *">
+            <input type="text" id="newPartnerPosition" class="input" placeholder="Position (optional)">
+            
+            <button class="btn btn-primary" onclick="addNewPartner()" style="width: 100%; margin-bottom: 1.5rem;">
+                <span>➕</span>
+                <span>Partner speichern</span>
+            </button>
+
+            <div style="font-size: 0.875rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 0.75rem; text-transform: uppercase;">Gespeicherte Partner (<span id="partnersCount">0</span>)</div>
+            <div id="partnersListManage"></div>
+        </div>
+    </div>
+
+    <!-- Partner Selection Modal -->
+    <div id="partnerSelectionModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Partner auswählen</h3>
+                <button class="close-btn" onclick="hidePartnerSelectionModal()">×</button>
+            </div>
+
+            <div id="partnersList"></div>
+
+            <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" onclick="confirmPartners()">
+                <span>✓</span>
+                <span>Fertig</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- End Trip Modal -->
+    <div id="endTripModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Reise abschließen</h3>
+                <button class="close-btn" onclick="hideEndTripModal()">×</button>
+            </div>
+            <input type="text" id="employeeName" class="input" placeholder="Name des Reisenden">
+            <input type="text" id="projectDescription" class="input" placeholder="Projekt/Grund">
+            <label style="display: flex; align-items: center; gap: 0.75rem; padding: 1rem; background: var(--bg-tertiary); border-radius: 12px; margin-bottom: 1rem; cursor: pointer;">
+                <input type="checkbox" id="isInternational">
+                <span>Auslandsreise</span>
+            </label>
+            <div style="display: flex; gap: 0.75rem;">
+                <button class="btn btn-secondary" onclick="hideEndTripModal()" style="flex: 1;">Abbrechen</button>
+                <button class="btn btn-primary" onclick="finalizeTrip()" style="flex: 1;">
+                    <span>⬇️</span>
+                    <span>Erstellen</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastContainer"></div>
+
+    <!-- Install Banner -->
+    <div id="installBanner" class="install-banner hidden">
+        <div class="install-banner-content">
+            <div class="install-banner-title">App installieren</div>
+            <div class="install-banner-text">Installieren Sie KTE Hub für schnelleren Zugriff</div>
+        </div>
+        <button class="btn btn-primary btn-small" onclick="installApp()">
+            <span>📥</span>
+            <span>Installieren</span>
+        </button>
+        <button class="close-btn" onclick="dismissInstallBanner()">×</button>
+    </div>
+
+    <!-- Installation Tutorial -->
+    <div id="installTutorial" class="install-tutorial hidden">
+        <div class="tutorial-content">
+            <div class="tutorial-header">
+                <div class="tutorial-icon">📱</div>
+                <h2 class="tutorial-title">App installieren</h2>
+                <p class="tutorial-subtitle">In 3 einfachen Schritten auf Ihrem Gerät</p>
+            </div>
+
+            <div id="browserDetection" class="browser-detection">
+                <div class="browser-icon" id="browserIcon">🌐</div>
+                <div style="font-weight: 600; margin-bottom: 0.25rem;">Browser erkannt</div>
+                <div style="color: var(--text-secondary); font-size: 0.875rem;" id="browserName">Wird erkannt...</div>
+            </div>
+
+            <div class="tutorial-steps" id="tutorialSteps">
+                <!-- Steps will be inserted here by JavaScript -->
+            </div>
+
+            <div class="tutorial-actions">
+                <button class="btn btn-secondary" onclick="skipTutorial()" style="flex: 1;">
+                    <span>Später</span>
+                </button>
+                <button class="btn btn-primary" onclick="startInstallation()" style="flex: 2;">
+                    <span>✓</span>
+                    <span>Verstanden, los geht's!</span>
+                </button>
+            </div>
+
+            <div style="text-align: center; margin-top: 1rem; color: var(--text-tertiary); font-size: 0.875rem;">
+                Diese Anleitung wird nur einmal angezeigt
+            </div>
+        </div>
+    </div>
+
+    <style>
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mammoth@1.6.0/mammoth.browser.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script>
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        let currentUser = localStorage.getItem('currentUser') || '';
+        let currentProject = null;
+        let currentTask = null;
+        let notificationsEnabled = localStorage.getItem('notificationsEnabled') !== 'false';
+        let deferredPrompt;
+
+        // Travel expense variables
+        let currentFileData = null;
+        let currentFileType = null;
+        let currentFileName = null;
+        let businessPartners = JSON.parse(localStorage.getItem('businessPartners') || '[]');
+        let selectedPartners = [];
+        let currentTrip = null;
+
+        const perDiemRates = {
+            'Deutschland': { fullDay: 28 },
+            'Österreich': { fullDay: 44 },
+            'Schweiz': { fullDay: 60 },
+            'Frankreich': { fullDay: 53 },
+            'Italien': { fullDay: 45 },
+            'Spanien': { fullDay: 42 }
+        };
+
+        const categoryConfig = {
+            bewirtung: { label: 'Bewirtung', emoji: '🍽️', color: 'var(--accent-yellow)' },
+            tanken: { label: 'Tanken', emoji: '⛽', color: 'var(--accent-green)' },
+            transport: { label: 'Transport', emoji: '✈️', color: 'var(--accent-blue)' },
+            unterkunft: { label: 'Unterkunft', emoji: '🏨', color: 'var(--accent-purple)' },
+            geschenk: { label: 'Geschenk', emoji: '🎁', color: 'var(--accent-red)' },
+            sonstige: { label: 'Sonstiges', emoji: '🛍️', color: 'var(--text-secondary)' }
+        };
+
+        // PWA Install
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            document.getElementById('installBanner').classList.remove('hidden');
+        });
+
+        async function installApp() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                if (outcome === 'accepted') {
+                    showNotification('App installiert', 'KTE Hub wurde erfolgreich installiert', 'success');
+                    localStorage.setItem('appInstalled', 'true');
+                }
+                deferredPrompt = null;
+                dismissInstallBanner();
+            }
+        }
+
+        function dismissInstallBanner() {
+            document.getElementById('installBanner').classList.add('hidden');
+        }
+
+        // Installation Tutorial
+        function detectBrowser() {
+            const ua = navigator.userAgent;
+            const isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+            const isSafari = /^((?!chrome|android).)*safari/i.test(ua);
+            const isChrome = /Chrome/.test(ua) && /Google Inc/.test(navigator.vendor);
+            const isAndroid = /Android/.test(ua);
+
+            if (isIOS && isSafari) {
+                return { type: 'ios', name: 'Safari auf iPhone/iPad', icon: '🍎' };
+            } else if (isAndroid && isChrome) {
+                return { type: 'android', name: 'Chrome auf Android', icon: '🤖' };
+            } else if (isChrome) {
+                return { type: 'desktop-chrome', name: 'Chrome (Desktop)', icon: '💻' };
+            } else if (isSafari) {
+                return { type: 'desktop-safari', name: 'Safari (Desktop)', icon: '💻' };
+            } else {
+                return { type: 'other', name: 'Anderer Browser', icon: '🌐' };
+            }
+        }
+
+        function getInstallationSteps(browserType) {
+            const steps = {
+                ios: [
+                    {
+                        title: 'Teilen-Button finden',
+                        description: 'Tippen Sie unten in der Mitte auf das Teilen-Symbol',
+                        visual: '□↑ (Quadrat mit Pfeil nach oben)'
+                    },
+                    {
+                        title: 'Zum Home-Bildschirm',
+                        description: 'Scrollen Sie nach unten und wählen Sie "Zum Home-Bildschirm"',
+                        visual: '📱➕ Zum Home-Bildschirm'
+                    },
+                    {
+                        title: 'Hinzufügen',
+                        description: 'Tippen Sie oben rechts auf "Hinzufügen" - Fertig!',
+                        visual: '✓ Die App erscheint auf Ihrem Home-Bildschirm'
+                    }
+                ],
+                android: [
+                    {
+                        title: 'Menü öffnen',
+                        description: 'Tippen Sie oben rechts auf die drei Punkte (⋮)',
+                        visual: '⋮ Menü'
+                    },
+                    {
+                        title: 'App installieren wählen',
+                        description: 'Wählen Sie "App installieren" oder "Zum Startbildschirm hinzufügen"',
+                        visual: '📥 App installieren'
+                    },
+                    {
+                        title: 'Installieren',
+                        description: 'Tippen Sie auf "Installieren" - Fertig!',
+                        visual: '✓ Die App erscheint in Ihrer App-Übersicht'
+                    }
+                ],
+                'desktop-chrome': [
+                    {
+                        title: 'Adressleiste',
+                        description: 'Klicken Sie auf das Install-Symbol in der Adressleiste',
+                        visual: '💻 Install-Icon rechts in der Adressleiste'
+                    },
+                    {
+                        title: 'Installieren',
+                        description: 'Klicken Sie auf "Installieren"',
+                        visual: '✓ Die App öffnet sich in einem eigenen Fenster'
+                    }
+                ],
+                other: [
+                    {
+                        title: 'Lesezeichen erstellen',
+                        description: 'Für die beste Erfahrung nutzen Sie bitte Safari (iOS) oder Chrome (Android)',
+                        visual: '💡 Speichern Sie diese Seite als Lesezeichen'
+                    }
+                ]
+            };
+
+            return steps[browserType] || steps.other;
+        }
+
+        function showInstallTutorial() {
+            const browser = detectBrowser();
+            
+            // Update browser detection display
+            document.getElementById('browserIcon').textContent = browser.icon;
+            document.getElementById('browserName').textContent = browser.name;
+
+            // Generate steps
+            const steps = getInstallationSteps(browser.type);
+            const stepsContainer = document.getElementById('tutorialSteps');
+            
+            stepsContainer.innerHTML = steps.map((step, index) => `
+                <div class="tutorial-step">
+                    <div class="step-title">
+                        <span class="step-number">${index + 1}</span>
+                        <span>${step.title}</span>
+                    </div>
+                    <div class="step-description">${step.description}</div>
+                    <div class="step-visual">${step.visual}</div>
+                </div>
+            `).join('');
+
+            document.getElementById('installTutorial').classList.remove('hidden');
+        }
+
+        function skipTutorial() {
+            document.getElementById('installTutorial').classList.add('hidden');
+            localStorage.setItem('tutorialShown', 'true');
+        }
+
+        function startInstallation() {
+            document.getElementById('installTutorial').classList.add('hidden');
+            localStorage.setItem('tutorialShown', 'true');
+            
+            const browser = detectBrowser();
+            if (browser.type === 'android' && deferredPrompt) {
+                installApp();
+            } else {
+                showNotification('Installation', 'Folgen Sie den Schritten die Sie gerade gesehen haben', 'info');
+            }
+        }
+
+        function checkInstallation() {
+            // Check if running as standalone app
+            const isStandalone = window.matchMedia('(display-mode: standalone)').matches || 
+                                window.navigator.standalone || 
+                                document.referrer.includes('android-app://');
+            
+            if (isStandalone) {
+                localStorage.setItem('appInstalled', 'true');
+                return true;
+            }
+            return false;
+        }
+
+        // Initialize
+        async function init() {
+            // Check if tutorial should be shown
+            const tutorialShown = localStorage.getItem('tutorialShown');
+            const appInstalled = localStorage.getItem('appInstalled');
+            const isStandalone = checkInstallation();
+
+            if (!tutorialShown && !appInstalled && !isStandalone) {
+                // Show tutorial after 1 second
+                setTimeout(() => {
+                    showInstallTutorial();
+                }, 1000);
+            }
+
+            if (!currentUser) {
+                showUserSettings();
+            } else {
+                document.getElementById('userName').textContent = currentUser;
+                document.getElementById('userAvatar').textContent = currentUser.charAt(0).toUpperCase();
+            }
+            
+            await loadDashboard();
+            requestNotificationPermission();
+        }
+
+        async function requestNotificationPermission() {
+            if ('Notification' in window && notificationsEnabled) {
+                if (Notification.permission === 'default') {
+                    await Notification.requestPermission();
+                }
+            }
+        }
+
+        function showNotification(title, body, type = 'info') {
+            // Toast notification
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = `
+                <div class="toast-icon ${type}">
+                    ${type === 'success' ? '✓' : type === 'warning' ? '⚠' : 'ℹ'}
+                </div>
+                <div class="toast-content">
+                    <div class="toast-title">${title}</div>
+                    <div class="toast-message">${body}</div>
+                </div>
+            `;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 4000);
+
+            // Browser notification
+            if ('Notification' in window && Notification.permission === 'granted' && notificationsEnabled) {
+                new Notification(title, { body, icon: '⚡' });
+            }
+        }
+
+        async function loadDashboard() {
+            try {
+                const projects = await window.storage.list('project:', false);
+                const projectData = [];
+                
+                if (projects && projects.keys) {
+                    for (const key of projects.keys) {
+                        const result = await window.storage.get(key, false);
+                        if (result) {
+                            projectData.push(JSON.parse(result.value));
+                        }
+                    }
+                }
+
+                // Update stats
+                const activeProjects = projectData.filter(p => p.status === 'active').length;
+                const allTasks = projectData.flatMap(p => p.tasks || []);
+                const openTasks = allTasks.filter(t => t.status !== 'done').length;
+                const completedToday = allTasks.filter(t => {
+                    if (t.status === 'done' && t.completedAt) {
+                        const today = new Date().toDateString();
+                        const completedDate = new Date(t.completedAt).toDateString();
+                        return today === completedDate;
+                    }
+                    return false;
+                }).length;
+                
+                const allMembers = new Set();
+                projectData.forEach(p => {
+                    p.team.forEach(m => allMembers.add(m));
+                });
+
+                document.getElementById('activeProjects').textContent = activeProjects;
+                document.getElementById('openTasks').textContent = openTasks;
+                document.getElementById('completedToday').textContent = completedToday;
+                document.getElementById('teamMembers').textContent = allMembers.size;
+
+                renderProjects(projectData);
+            } catch (error) {
+                console.error('Error loading dashboard:', error);
+            }
+
+            // Load trips
+            try {
+                const trips = await window.storage.list('trip:', false);
+                const tripData = [];
+                
+                if (trips && trips.keys) {
+                    for (const key of trips.keys) {
+                        const result = await window.storage.get(key, false);
+                        if (result) {
+                            tripData.push(JSON.parse(result.value));
+                        }
+                    }
+                }
+
+                renderTrips(tripData);
+            } catch (error) {
+                console.error('Error loading trips:', error);
+            }
+        }
+
+        function renderTrips(trips) {
+            const container = document.getElementById('tripsGrid');
+            
+            if (trips.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1/-1;">
+                        <div class="empty-icon">✈️</div>
+                        <div class="empty-title">Keine Reisen</div>
+                        <p>Starten Sie Ihre erste Geschäftsreise</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = trips.map(trip => {
+                const totalReceipts = trip.receipts.length;
+                const totalBrutto = trip.receipts.reduce((sum, r) => sum + r.bruttobetrag, 0);
+                const totalNetto = trip.receipts.reduce((sum, r) => sum + r.nettobetrag, 0);
+
+                return `
+                    <div class="project-card" onclick="openTrip('${trip.id}')">
+                        <div class="project-header">
+                            <div class="project-title">${trip.name}</div>
+                            <div class="project-status ${trip.active ? 'active' : 'pending'}">${trip.active ? 'Aktiv' : 'Abgeschlossen'}</div>
+                        </div>
+                        <p style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 1rem;">
+                            📍 ${trip.startLocation} → ${trip.destination || 'In Arbeit'}
+                        </p>
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem;">
+                            <div>
+                                <div style="color: var(--text-secondary); font-size: 0.75rem; margin-bottom: 0.25rem;">Belege</div>
+                                <div style="font-size: 1.25rem; font-weight: 700;">${totalReceipts}</div>
+                            </div>
+                            <div>
+                                <div style="color: var(--text-secondary); font-size: 0.75rem; margin-bottom: 0.25rem;">Netto</div>
+                                <div style="font-size: 1.25rem; font-weight: 700;">${Math.round(totalNetto)}€</div>
+                            </div>
+                            <div>
+                                <div style="color: var(--text-secondary); font-size: 0.75rem; margin-bottom: 0.25rem;">Gesamt</div>
+                                <div style="font-size: 1.25rem; font-weight: 700;">${Math.round(totalBrutto)}€</div>
+                            </div>
+                        </div>
+                        <div style="margin-top: 1rem; font-size: 0.75rem; color: var(--text-tertiary);">
+                            🕐 ${new Date(trip.startTime).toLocaleDateString('de-DE')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function openTrip(tripId) {
+            try {
+                const result = await window.storage.get(`trip:${tripId}`, false);
+                if (!result) return;
+
+                currentTrip = JSON.parse(result.value);
+                
+                document.getElementById('dashboardView').classList.add('hidden');
+                document.getElementById('tripDetailView').classList.remove('hidden');
+
+                renderTripDetail();
+            } catch (error) {
+                console.error('Error opening trip:', error);
+            }
+        }
+
+        function renderTripDetail() {
+            if (!currentTrip) return;
+
+            document.getElementById('tripDetailTitle').textContent = currentTrip.name;
+            document.getElementById('tripDetailLocation').textContent = currentTrip.startLocation;
+            
+            const startDate = new Date(currentTrip.startTime);
+            document.getElementById('tripDetailTime').textContent = startDate.toLocaleString('de-DE', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+
+            const totalBrutto = currentTrip.receipts.reduce((sum, r) => sum + r.bruttobetrag, 0);
+            const totalNetto = currentTrip.receipts.reduce((sum, r) => sum + r.nettobetrag, 0);
+
+            document.getElementById('tripReceiptCount').textContent = currentTrip.receipts.length;
+            document.getElementById('tripNettoTotal').textContent = Math.round(totalNetto) + '€';
+            document.getElementById('tripBruttoTotal').textContent = Math.round(totalBrutto) + '€';
+            document.getElementById('tripReceiptListCount').textContent = currentTrip.receipts.length;
+
+            renderReceipts();
+        }
+
+        function renderReceipts() {
+            const container = document.getElementById('receiptsGrid');
+            const emptyState = document.getElementById('emptyReceipts');
+            
+            if (currentTrip.receipts.length === 0) {
+                container.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            container.innerHTML = currentTrip.receipts.map(receipt => {
+                const config = categoryConfig[receipt.kategorie] || categoryConfig.sonstige;
+                const fileIcon = receipt.fileType === 'pdf' ? '📕' : receipt.fileType === 'word' ? '📘' : '📷';
+                
+                return `
+                    <div class="stat-card">
+                        <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+                            <div style="width: 80px; height: 80px; border-radius: 8px; border: 1px solid var(--border-primary); background: var(--bg-tertiary); display: flex; align-items: center; justify-content: center; font-size: 2rem; overflow: hidden;">
+                                ${receipt.preview ? `<img src="${receipt.preview}" style="width: 100%; height: 100%; object-fit: cover;">` : fileIcon}
+                            </div>
+                            <div style="flex: 1;">
+                                <div style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.25rem 0.75rem; border-radius: 6px; background: ${config.color}20; color: ${config.color}; font-size: 0.75rem; font-weight: 600; margin-bottom: 0.5rem;">
+                                    <span>${config.emoji}</span>
+                                    <span>${config.label}</span>
+                                </div>
+                                <div style="font-weight: 600; margin-bottom: 0.25rem;">${receipt.haendler}</div>
+                                <div style="color: var(--text-tertiary); font-size: 0.875rem;">
+                                    📅 ${new Date(receipt.datum).toLocaleDateString('de-DE')} • 📍 ${receipt.ort}
+                                </div>
+                            </div>
+                        </div>
+                        ${receipt.partners && receipt.partners.length > 0 ? `
+                            <div style="background: var(--bg-tertiary); border: 1px solid var(--border-primary); border-radius: 8px; padding: 0.75rem; margin-bottom: 1rem;">
+                                <div style="font-size: 0.7rem; font-weight: 700; color: var(--text-tertiary); margin-bottom: 0.5rem; text-transform: uppercase;">Geschäftspartner</div>
+                                ${receipt.partners.map(p => `
+                                    <div style="display: inline-block; background: var(--bg-secondary); border: 1px solid var(--border-primary); padding: 0.35rem 0.75rem; border-radius: 6px; font-size: 0.75rem; margin: 0.25rem;">
+                                        <div style="font-weight: 700;">${p.name}</div>
+                                        ${p.company ? `<div style="font-size: 0.7em; opacity: 0.7;">${p.company}</div>` : ''}
+                                    </div>
+                                `).join('')}
+                            </div>
+                        ` : ''}
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+                            <div>
+                                <div style="color: var(--text-secondary); font-size: 0.75rem; margin-bottom: 0.25rem;">BRUTTO</div>
+                                <div style="font-size: 1.125rem; font-weight: 700;">${receipt.bruttobetrag.toFixed(2)}€</div>
+                            </div>
+                            <div>
+                                <div style="color: var(--text-secondary); font-size: 0.75rem; margin-bottom: 0.25rem;">MWST</div>
+                                <div style="font-size: 1.125rem; font-weight: 700;">${receipt.mwst_satz}%</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderProjects(projects) {
+            const container = document.getElementById('projectsGrid');
+            
+            if (projects.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1/-1;">
+                        <div class="empty-icon">📁</div>
+                        <div class="empty-title">Keine Projekte</div>
+                        <p>Erstellen Sie Ihr erstes Projekt</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = projects.map(project => {
+                const totalTasks = project.tasks.length;
+                const completedTasks = project.tasks.filter(t => t.status === 'done').length;
+                const progress = totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0;
+                const commentCount = project.tasks.reduce((sum, t) => sum + t.comments.length, 0);
+
+                return `
+                    <div class="project-card" onclick="openProject('${project.id}')">
+                        <div class="project-header">
+                            <div class="project-title">${project.name}</div>
+                            <div class="project-status ${project.status}">${project.status === 'active' ? 'Aktiv' : 'Ausstehend'}</div>
+                        </div>
+                        ${project.description ? `<p style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 1rem;">${project.description}</p>` : ''}
+                        <div class="project-progress">
+                            <div class="progress-label">
+                                <span>${completedTasks}/${totalTasks} Aufgaben</span>
+                                <span>${progress}%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: ${progress}%"></div>
+                            </div>
+                        </div>
+                        <div class="project-team">
+                            <div class="team-avatars">
+                                ${project.team.slice(0, 3).map(member => `
+                                    <div class="team-avatar">${member.charAt(0).toUpperCase()}</div>
+                                `).join('')}
+                                ${project.team.length > 3 ? `<div class="team-avatar">+${project.team.length - 3}</div>` : ''}
+                            </div>
+                            <div class="project-meta">
+                                <span>💬 ${commentCount}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function openProject(projectId) {
+            try {
+                const result = await window.storage.get(`project:${projectId}`, false);
+                if (!result) return;
+
+                currentProject = JSON.parse(result.value);
+                
+                document.getElementById('dashboardView').classList.add('hidden');
+                document.getElementById('projectDetailView').classList.remove('hidden');
+
+                renderProjectDetail();
+            } catch (error) {
+                console.error('Error opening project:', error);
+            }
+        }
+
+        function renderProjectDetail() {
+            if (!currentProject) return;
+
+            document.getElementById('projectDetailTitle').textContent = currentProject.name;
+            document.getElementById('projectDetailDesc').textContent = currentProject.description || '';
+            document.getElementById('projectDetailStatus').textContent = currentProject.status === 'active' ? 'Aktiv' : 'Ausstehend';
+
+            const totalTasks = currentProject.tasks.length;
+            const completedTasks = currentProject.tasks.filter(t => t.status === 'done').length;
+            const progress = totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0;
+            const commentCount = currentProject.tasks.reduce((sum, t) => sum + t.comments.length, 0);
+
+            document.getElementById('projectDetailProgress').textContent = `${progress}%`;
+            document.getElementById('projectDetailProgressBar').style.width = `${progress}%`;
+            document.getElementById('projectDetailTaskCount').textContent = `${totalTasks} Aufgaben`;
+            document.getElementById('projectDetailCommentCount').textContent = `${commentCount} Kommentare`;
+
+            const teamHtml = currentProject.team.map(member => `
+                <div class="team-avatar">${member.charAt(0).toUpperCase()}</div>
+            `).join('');
+            document.getElementById('projectDetailTeam').innerHTML = teamHtml;
+
+            renderTaskBoard();
+        }
+
+        function renderTaskBoard() {
+            const board = document.getElementById('taskBoard');
+            const columns = {
+                'todo': { title: 'To Do', tasks: [] },
+                'in-progress': { title: 'In Bearbeitung', tasks: [] },
+                'review': { title: 'Review', tasks: [] },
+                'done': { title: 'Erledigt', tasks: [] }
+            };
+
+            currentProject.tasks.forEach(task => {
+                if (columns[task.status]) {
+                    columns[task.status].tasks.push(task);
+                }
+            });
+
+            board.innerHTML = Object.entries(columns).map(([status, column]) => `
+                <div class="task-column">
+                    <div class="column-header">
+                        <div class="column-title">${column.title}</div>
+                        <div class="column-count">${column.tasks.length}</div>
+                    </div>
+                    ${column.tasks.length === 0 ? `
+                        <div class="empty-state">
+                            <div class="empty-icon">📝</div>
+                            <p>Keine Aufgaben</p>
+                        </div>
+                    ` : column.tasks.map(task => `
+                        <div class="task-item" onclick="openTask('${task.id}')">
+                            <div class="task-header">
+                                <div class="task-title">${task.title}</div>
+                                <div class="task-priority ${task.priority}"></div>
+                            </div>
+                            <div class="task-meta">
+                                ${task.assignee ? `
+                                    <div class="task-assignee">
+                                        <div class="assignee-avatar">${task.assignee.charAt(0).toUpperCase()}</div>
+                                        <span>${task.assignee}</span>
+                                    </div>
+                                ` : '<span style="color: var(--text-tertiary);">Nicht zugewiesen</span>'}
+                                ${task.comments.length > 0 ? `<span>💬 ${task.comments.length}</span>` : ''}
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `).join('');
+        }
+
+        function openTask(taskId) {
+            currentTask = currentProject.tasks.find(t => t.id === taskId);
+            if (!currentTask) return;
+
+            document.getElementById('taskDetailTitle').textContent = currentTask.title;
+            document.getElementById('taskDetailStatus').value = currentTask.status;
+            document.getElementById('taskDetailPriority').value = currentTask.priority;
+            document.getElementById('taskDetailAssignee').textContent = currentTask.assignee || 'Nicht zugewiesen';
+            document.getElementById('taskDetailAssigneeAvatar').textContent = currentTask.assignee ? currentTask.assignee.charAt(0).toUpperCase() : '?';
+            document.getElementById('taskDetailDate').textContent = new Date(currentTask.createdAt).toLocaleDateString('de-DE');
+            
+            renderComments();
+            document.getElementById('taskDetailModal').classList.remove('hidden');
+        }
+
+        function renderComments() {
+            const container = document.getElementById('commentsContainer');
+            document.getElementById('commentCount').textContent = currentTask.comments.length;
+
+            if (currentTask.comments.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <p>Noch keine Kommentare</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = currentTask.comments.map(comment => `
+                <div class="comment">
+                    <div class="comment-header">
+                        <div class="comment-author">
+                            <div class="assignee-avatar">${comment.author.charAt(0).toUpperCase()}</div>
+                            <span>${comment.author}</span>
+                        </div>
+                        <div class="comment-time">${new Date(comment.timestamp).toLocaleString('de-DE')}</div>
+                    </div>
+                    <div class="comment-text">${comment.text}</div>
+                </div>
+            `).join('');
+        }
+
+        async function addComment() {
+            const author = document.getElementById('commentAuthor').value.trim();
+            const text = document.getElementById('commentText').value.trim();
+
+            if (!author || !text) {
+                showNotification('Fehler', 'Bitte Name und Kommentar eingeben', 'warning');
+                return;
+            }
+
+            const comment = {
+                id: Date.now().toString(),
+                author,
+                text,
+                timestamp: new Date().toISOString()
+            };
+
+            currentTask.comments.push(comment);
+            
+            if (!currentProject.team.includes(author)) {
+                currentProject.team.push(author);
+            }
+
+            await saveProject();
+            renderComments();
+            renderProjectDetail();
+            
+            document.getElementById('commentText').value = '';
+            
+            showNotification('Neuer Kommentar', `${author}: ${text}`, 'info');
+        }
+
+        async function updateTaskStatus() {
+            const newStatus = document.getElementById('taskDetailStatus').value;
+            const oldStatus = currentTask.status;
+            currentTask.status = newStatus;
+            
+            if (newStatus === 'done' && oldStatus !== 'done') {
+                currentTask.completedAt = new Date().toISOString();
+                showNotification('Aufgabe erledigt', `"${currentTask.title}" wurde abgeschlossen`, 'success');
+            }
+            
+            await saveProject();
+            renderProjectDetail();
+        }
+
+        async function updateTaskPriority() {
+            currentTask.priority = document.getElementById('taskDetailPriority').value;
+            await saveProject();
+            renderProjectDetail();
+        }
+
+        async function deleteTask() {
+            if (!confirm('Aufgabe wirklich löschen?')) return;
+
+            const taskTitle = currentTask.title;
+            currentProject.tasks = currentProject.tasks.filter(t => t.id !== currentTask.id);
+            
+            await saveProject();
+            hideTaskDetailModal();
+            renderProjectDetail();
+            
+            showNotification('Aufgabe gelöscht', taskTitle, 'warning');
+        }
+
+        async function saveProject() {
+            try {
+                await window.storage.set(`project:${currentProject.id}`, JSON.stringify(currentProject), false);
+            } catch (error) {
+                console.error('Error saving project:', error);
+                showNotification('Fehler', 'Projekt konnte nicht gespeichert werden', 'warning');
+            }
+        }
+
+        function showNewProjectModal() {
+            document.getElementById('newProjectModal').classList.remove('hidden');
+        }
+
+        function hideNewProjectModal() {
+            document.getElementById('newProjectModal').classList.add('hidden');
+        }
+
+        async function createProject() {
+            const name = document.getElementById('projectName').value.trim();
+            const description = document.getElementById('projectDescription').value.trim();
+            const leader = document.getElementById('projectLeader').value.trim();
+
+            if (!name || !leader) {
+                showNotification('Fehler', 'Bitte Name und Projektleiter angeben', 'warning');
+                return;
+            }
+
+            const project = {
+                id: Date.now().toString(),
+                name,
+                description,
+                status: 'active',
+                team: [leader],
+                tasks: [],
+                createdAt: new Date().toISOString()
+            };
+
+            try {
+                await window.storage.set(`project:${project.id}`, JSON.stringify(project), false);
+                hideNewProjectModal();
+                await loadDashboard();
+                showNotification('Projekt erstellt', name, 'success');
+            } catch (error) {
+                console.error('Error creating project:', error);
+                showNotification('Fehler', 'Projekt konnte nicht erstellt werden', 'warning');
+            }
+        }
+
+        function showNewTaskModal() {
+            document.getElementById('newTaskModal').classList.remove('hidden');
+        }
+
+        function hideNewTaskModal() {
+            document.getElementById('newTaskModal').classList.add('hidden');
+        }
+
+        async function createTask() {
+            const title = document.getElementById('taskTitle').value.trim();
+            const assignee = document.getElementById('taskAssignee').value.trim();
+            const priority = document.getElementById('taskPriority').value;
+            const status = document.getElementById('taskStatus').value;
+
+            if (!title) {
+                showNotification('Fehler', 'Bitte Aufgabenbeschreibung eingeben', 'warning');
+                return;
+            }
+
+            const task = {
+                id: Date.now().toString(),
+                title,
+                assignee,
+                priority,
+                status,
+                comments: [],
+                createdAt: new Date().toISOString()
+            };
+
+            currentProject.tasks.push(task);
+            
+            if (assignee && !currentProject.team.includes(assignee)) {
+                currentProject.team.push(assignee);
+            }
+
+            await saveProject();
+            hideNewTaskModal();
+            renderProjectDetail();
+            
+            showNotification('Aufgabe erstellt', title, 'success');
+        }
+
+        function showWorkloadModal() {
+            const workload = {};
+            currentProject.tasks.forEach(task => {
+                if (task.assignee && task.status !== 'done') {
+                    workload[task.assignee] = (workload[task.assignee] || 0) + 1;
+                }
+            });
+
+            const maxTasks = Math.max(...Object.values(workload), 1);
+            const chart = document.getElementById('workloadChart');
+            
+            if (Object.keys(workload).length === 0) {
+                chart.innerHTML = `
+                    <div class="empty-state">
+                        <p>Keine zugewiesenen Aufgaben</p>
+                    </div>
+                `;
+            } else {
+                chart.innerHTML = Object.entries(workload).map(([name, count]) => {
+                    const percentage = (count / maxTasks) * 100;
+                    return `
+                        <div class="workload-bar">
+                            <div class="workload-name">${name}</div>
+                            <div class="workload-progress">
+                                <div class="workload-fill" style="width: ${percentage}%">${count}</div>
+                            </div>
+                            <div class="workload-count">${count}</div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            document.getElementById('workloadModal').classList.remove('hidden');
+        }
+
+        function hideWorkloadModal() {
+            document.getElementById('workloadModal').classList.add('hidden');
+        }
+
+        function hideTaskDetailModal() {
+            document.getElementById('taskDetailModal').classList.add('hidden');
+            currentTask = null;
+        }
+
+        function goToDashboard() {
+            document.getElementById('dashboardView').classList.remove('hidden');
+            document.getElementById('projectDetailView').classList.add('hidden');
+            document.getElementById('tripDetailView').classList.add('hidden');
+            currentProject = null;
+            currentTrip = null;
+            loadDashboard();
+        }
+
+        // Travel expense functions
+        function showNewTripModal() {
+            document.getElementById('newTripModal').classList.remove('hidden');
+        }
+
+        function hideNewTripModal() {
+            document.getElementById('newTripModal').classList.add('hidden');
+            document.getElementById('tripName').value = '';
+            document.getElementById('tripDestination').value = '';
+        }
+
+        async function createTrip() {
+            const name = document.getElementById('tripName').value.trim();
+            const destination = document.getElementById('tripDestination').value.trim();
+
+            if (!name) {
+                showNotification('Fehler', 'Bitte Reisename eingeben', 'warning');
+                return;
+            }
+
+            // Get location
+            let startLocation = 'Unbekannt';
+            if (navigator.geolocation) {
+                try {
+                    const position = await new Promise((resolve, reject) => {
+                        navigator.geolocation.getCurrentPosition(resolve, reject);
+                    });
+                    const response = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${position.coords.latitude}&lon=${position.coords.longitude}&accept-language=de`);
+                    const data = await response.json();
+                    startLocation = data.address.city || data.address.town || data.address.village || 'Unbekannter Ort';
+                } catch (error) {
+                    console.log('Could not get location');
+                }
+            }
+
+            const trip = {
+                id: Date.now().toString(),
+                name,
+                destination,
+                startLocation,
+                startTime: new Date().toISOString(),
+                receipts: [],
+                active: true
+            };
+
+            try {
+                await window.storage.set(`trip:${trip.id}`, JSON.stringify(trip), false);
+                hideNewTripModal();
+                await loadDashboard();
+                showNotification('Reise gestartet', name, 'success');
+            } catch (error) {
+                console.error('Error creating trip:', error);
+                showNotification('Fehler', 'Reise konnte nicht erstellt werden', 'warning');
+            }
+        }
+
+        function showAddReceiptModal() {
+            document.getElementById('receiptDate').valueAsDate = new Date();
+            document.getElementById('addReceiptModal').classList.remove('hidden');
+        }
+
+        function hideAddReceiptModal() {
+            document.getElementById('addReceiptModal').classList.add('hidden');
+            currentFileData = null;
+            currentFileType = null;
+            currentFileName = null;
+            selectedPartners = [];
+            document.getElementById('filePreviewContainer').classList.add('hidden');
+            document.getElementById('extractedDataContainer').classList.add('hidden');
+            document.getElementById('fileButtonText').textContent = 'Datei auswählen (Foto, PDF, Word)';
+            document.getElementById('receiptVendor').value = '';
+            document.getElementById('receiptAmount').value = '';
+            document.getElementById('receiptLocation').value = '';
+            document.getElementById('partnersSection').classList.add('hidden');
+            document.getElementById('receiptFile').value = '';
+        }
+
+        async function handleFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            currentFileName = file.name;
+            const fileType = file.type;
+
+            document.getElementById('filePreviewContainer').classList.remove('hidden');
+            document.getElementById('processingOverlay').classList.remove('hidden');
+            document.getElementById('fileButtonText').textContent = `Ausgewählt: ${file.name}`;
+
+            try {
+                if (fileType.startsWith('image/')) {
+                    await handleImageFile(file);
+                } else if (fileType === 'application/pdf') {
+                    await handlePDFFile(file);
+                } else if (fileType === 'application/msword' || fileType === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document') {
+                    await handleWordFile(file);
+                } else {
+                    throw new Error('Nicht unterstütztes Dateiformat');
+                }
+            } catch (error) {
+                showNotification('Fehler', 'Datei konnte nicht verarbeitet werden: ' + error.message, 'warning');
+                document.getElementById('filePreviewContainer').classList.add('hidden');
+            }
+        }
+
+        async function handleImageFile(file) {
+            const reader = new FileReader();
+            reader.onload = async (e) => {
+                currentFileData = e.target.result;
+                currentFileType = 'image';
+                
+                const previewContainer = document.getElementById('filePreview');
+                previewContainer.innerHTML = `<img src="${currentFileData}" style="width: 100%; height: 100%; object-fit: contain;">`;
+                
+                await extractDataFromImage(currentFileData);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        async function handlePDFFile(file) {
+            try {
+                const arrayBuffer = await file.arrayBuffer();
+                const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+                
+                let fullText = '';
+                for (let i = 1; i <= pdf.numPages; i++) {
+                    const page = await pdf.getPage(i);
+                    const textContent = await page.getTextContent();
+                    const pageText = textContent.items.map(item => item.str).join(' ');
+                    fullText += pageText + '\n';
+                }
+                
+                currentFileData = fullText;
+                currentFileType = 'pdf';
+                
+                const previewContainer = document.getElementById('filePreview');
+                previewContainer.innerHTML = `
+                    <div style="padding: 1rem; text-align: center;">
+                        <div style="font-size: 3rem; margin-bottom: 0.5rem;">📕</div>
+                        <div style="font-weight: 700; margin-bottom: 0.25rem;">PDF Dokument</div>
+                        <div style="font-size: 0.875rem; color: var(--text-tertiary);">${pdf.numPages} Seiten</div>
+                    </div>
+                `;
+                
+                await extractDataFromText(fullText);
+            } catch (error) {
+                throw new Error('PDF konnte nicht gelesen werden');
+            }
+        }
+
+        async function handleWordFile(file) {
+            try {
+                const arrayBuffer = await file.arrayBuffer();
+                const result = await mammoth.extractRawText({ arrayBuffer });
+                const fullText = result.value;
+                
+                currentFileData = fullText;
+                currentFileType = 'word';
+                
+                const previewContainer = document.getElementById('filePreview');
+                previewContainer.innerHTML = `
+                    <div style="padding: 1rem; text-align: center;">
+                        <div style="font-size: 3rem; margin-bottom: 0.5rem;">📘</div>
+                        <div style="font-weight: 700; margin-bottom: 0.25rem;">Word Dokument</div>
+                        <div style="font-size: 0.875rem; color: var(--text-tertiary);">${file.name}</div>
+                    </div>
+                `;
+                
+                await extractDataFromText(fullText);
+            } catch (error) {
+                throw new Error('Word-Dokument konnte nicht gelesen werden');
+            }
+        }
+
+        async function extractDataFromImage(imageData) {
+            const base64Data = imageData.split(',')[1];
+            
+            try {
+                const response = await fetch("https://api.anthropic.com/v1/messages", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "anthropic-version": "2023-06-01"
+                    },
+                    body: JSON.stringify({
+                        model: "claude-sonnet-4-20250514",
+                        max_tokens: 1000,
+                        messages: [{
+                            role: "user",
+                            content: [{
+                                type: "image",
+                                source: {
+                                    type: "base64",
+                                    media_type: "image/jpeg",
+                                    data: base64Data
+                                }
+                            }, {
+                                type: "text",
+                                text: `Analysiere diesen Beleg und extrahiere die Informationen. Antworte NUR mit JSON (ohne Backticks):
+{
+  "datum": "YYYY-MM-DD",
+  "haendler": "Name des Händlers",
+  "ort": "Stadt/Ort",
+  "bruttobetrag": Zahl (Gesamtbetrag),
+  "mwst_satz": 7 oder 19,
+  "kategorie": "bewirtung/tanken/transport/unterkunft/geschenk/sonstige"
+}`
+                            }]
+                        }]
+                    })
+                });
+
+                if (!response.ok) throw new Error('API-Fehler');
+
+                const data = await response.json();
+                const text = data.content.find(item => item.type === 'text')?.text || '{}';
+                const cleaned = text.replace(/```json\n?|```\n?/g, '').trim();
+                const receiptData = JSON.parse(cleaned);
+
+                populateFormWithData(receiptData);
+            } catch (error) {
+                showNotification('Hinweis', 'Automatische Extraktion fehlgeschlagen. Bitte Daten manuell eingeben.', 'warning');
+                showEmptyForm();
+            }
+        }
+
+        async function extractDataFromText(text) {
+            try {
+                const response = await fetch("https://api.anthropic.com/v1/messages", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "anthropic-version": "2023-06-01"
+                    },
+                    body: JSON.stringify({
+                        model: "claude-sonnet-4-20250514",
+                        max_tokens: 1000,
+                        messages: [{
+                            role: "user",
+                            content: `Analysiere diesen Beleg-Text und extrahiere die Informationen. Antworte NUR mit JSON (ohne Backticks):
+
+Text: ${text}
+
+Format:
+{
+  "datum": "YYYY-MM-DD",
+  "haendler": "Name des Händlers",
+  "ort": "Stadt/Ort",
+  "bruttobetrag": Zahl (Gesamtbetrag),
+  "mwst_satz": 7 oder 19,
+  "kategorie": "bewirtung/tanken/transport/unterkunft/geschenk/sonstige"
+}`
+                        }]
+                    })
+                });
+
+                if (!response.ok) throw new Error('API-Fehler');
+
+                const data = await response.json();
+                const responseText = data.content.find(item => item.type === 'text')?.text || '{}';
+                const cleaned = responseText.replace(/```json\n?|```\n?/g, '').trim();
+                const receiptData = JSON.parse(cleaned);
+
+                populateFormWithData(receiptData);
+            } catch (error) {
+                showNotification('Hinweis', 'Automatische Extraktion fehlgeschlagen. Bitte Daten manuell eingeben.', 'warning');
+                showEmptyForm();
+            }
+        }
+
+        function populateFormWithData(data) {
+            document.getElementById('processingOverlay').classList.add('hidden');
+            document.getElementById('extractedDataContainer').classList.remove('hidden');
+            
+            document.getElementById('receiptVendor').value = data.haendler || '';
+            document.getElementById('receiptAmount').value = data.bruttobetrag || '';
+            document.getElementById('receiptDate').value = data.datum || new Date().toISOString().split('T')[0];
+            document.getElementById('receiptLocation').value = data.ort || '';
+            document.getElementById('receiptCategory').value = data.kategorie || 'sonstige';
+            document.getElementById('receiptVAT').value = data.mwst_satz || '19';
+            
+            handleCategoryChange();
+            showNotification('Erfolg', 'Daten erfolgreich extrahiert!', 'success');
+        }
+
+        function showEmptyForm() {
+            document.getElementById('processingOverlay').classList.add('hidden');
+            document.getElementById('extractedDataContainer').classList.remove('hidden');
+            handleCategoryChange();
+        }
+
+        function handleCategoryChange() {
+            const category = document.getElementById('receiptCategory').value;
+            const partnersSection = document.getElementById('partnersSection');
+            
+            if (category === 'bewirtung') {
+                partnersSection.classList.remove('hidden');
+            } else {
+                partnersSection.classList.add('hidden');
+                selectedPartners = [];
+            }
+        }
+
+        async function saveReceipt() {
+            const vendor = document.getElementById('receiptVendor').value.trim();
+            const amount = parseFloat(document.getElementById('receiptAmount').value);
+            const date = document.getElementById('receiptDate').value;
+            const location = document.getElementById('receiptLocation').value.trim();
+            const category = document.getElementById('receiptCategory').value;
+            const vat = parseInt(document.getElementById('receiptVAT').value);
+
+            if (!vendor || !amount || !date || !location) {
+                showNotification('Fehler', 'Bitte alle Felder ausfüllen', 'warning');
+                return;
+            }
+
+            if (!currentFileData) {
+                showNotification('Fehler', 'Bitte Datei hochladen', 'warning');
+                return;
+            }
+
+            const netto = amount / (1 + vat / 100);
+            const mwst = amount - netto;
+
+            const receipt = {
+                id: Date.now().toString(),
+                fileData: currentFileData,
+                fileType: currentFileType,
+                fileName: currentFileName,
+                preview: currentFileType === 'image' ? currentFileData : null,
+                haendler: vendor,
+                bruttobetrag: amount,
+                nettobetrag: Number(netto.toFixed(2)),
+                mwstBetrag: Number(mwst.toFixed(2)),
+                mwst_satz: vat,
+                datum: date,
+                ort: location,
+                kategorie: category,
+                partners: category === 'bewirtung' ? selectedPartners : []
+            };
+
+            currentTrip.receipts.push(receipt);
+            currentTrip.receipts.sort((a, b) => new Date(a.datum) - new Date(b.datum));
+            
+            await saveTrip();
+            hideAddReceiptModal();
+            renderTripDetail();
+            showNotification('Beleg hinzugefügt', vendor, 'success');
+        }
+
+        async function saveTrip() {
+            try {
+                await window.storage.set(`trip:${currentTrip.id}`, JSON.stringify(currentTrip), false);
+            } catch (error) {
+                console.error('Error saving trip:', error);
+                showNotification('Fehler', 'Reise konnte nicht gespeichert werden', 'warning');
+            }
+        }
+
+        // Partner management
+        function showPartnersModal() {
+            renderPartnersManage();
+            document.getElementById('partnersModal').classList.remove('hidden');
+        }
+
+        function hidePartnersModal() {
+            document.getElementById('partnersModal').classList.add('hidden');
+            document.getElementById('newPartnerName').value = '';
+            document.getElementById('newPartnerCompany').value = '';
+            document.getElementById('newPartnerPosition').value = '';
+        }
+
+        function renderPartnersManage() {
+            const container = document.getElementById('partnersListManage');
+            document.getElementById('partnersCount').textContent = businessPartners.length;
+            
+            if (businessPartners.length === 0) {
+                container.innerHTML = '<div class="empty-state"><p>Keine Partner gespeichert</p></div>';
+                return;
+            }
+
+            container.innerHTML = businessPartners.map(partner => `
+                <div style="background: var(--bg-tertiary); border: 1px solid var(--border-primary); border-radius: 12px; padding: 1rem; margin-bottom: 0.75rem; display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <div style="font-weight: 700; margin-bottom: 0.25rem;">${partner.name}</div>
+                        <div style="font-size: 0.875rem; color: var(--text-secondary);">${partner.company}${partner.position ? ` • ${partner.position}` : ''}</div>
+                    </div>
+                    <button class="btn" style="padding: 0.5rem;" onclick="deletePartner(${partner.id})">🗑️</button>
+                </div>
+            `).join('');
+        }
+
+        function addNewPartner() {
+            const name = document.getElementById('newPartnerName').value.trim();
+            const company = document.getElementById('newPartnerCompany').value.trim();
+            const position = document.getElementById('newPartnerPosition').value.trim();
+
+            if (!name || !company) {
+                showNotification('Fehler', 'Bitte Name und Firma eingeben', 'warning');
+                return;
+            }
+
+            const partner = {
+                id: Date.now(),
+                name,
+                company,
+                position
+            };
+
+            businessPartners.push(partner);
+            localStorage.setItem('businessPartners', JSON.stringify(businessPartners));
+            
+            document.getElementById('newPartnerName').value = '';
+            document.getElementById('newPartnerCompany').value = '';
+            document.getElementById('newPartnerPosition').value = '';
+            
+            renderPartnersManage();
+            showNotification('Partner gespeichert', name, 'success');
+        }
+
+        function deletePartner(partnerId) {
+            if (!confirm('Partner wirklich löschen?')) return;
+
+            businessPartners = businessPartners.filter(p => p.id !== partnerId);
+            localStorage.setItem('businessPartners', JSON.stringify(businessPartners));
+            renderPartnersManage();
+            showNotification('Partner gelöscht', '', 'warning');
+        }
+
+        function showPartnerSelectionModal() {
+            renderPartnersList();
+            document.getElementById('partnerSelectionModal').classList.remove('hidden');
+        }
+
+        function hidePartnerSelectionModal() {
+            document.getElementById('partnerSelectionModal').classList.add('hidden');
+        }
+
+        function renderPartnersList() {
+            const container = document.getElementById('partnersList');
+            if (businessPartners.length === 0) {
+                container.innerHTML = '<div class="empty-state"><p>Keine Partner gespeichert.<br>Erstellen Sie Partner über den Button "Geschäftspartner".</p></div>';
+                return;
+            }
+
+            container.innerHTML = businessPartners.map(partner => `
+                <div onclick="togglePartner(${partner.id})" style="background: var(--bg-tertiary); border: 1px solid var(--border-primary); border-radius: 12px; padding: 1rem; margin-bottom: 0.75rem; cursor: pointer; ${selectedPartners.some(p => p.id === partner.id) ? 'border-color: var(--accent-blue);' : ''}">
+                    <div style="font-weight: 700; margin-bottom: 0.25rem;">${selectedPartners.some(p => p.id === partner.id) ? '✓ ' : ''}${partner.name}</div>
+                    <div style="font-size: 0.875rem; color: var(--text-secondary);">${partner.company}${partner.position ? ` • ${partner.position}` : ''}</div>
+                </div>
+            `).join('');
+        }
+
+        function togglePartner(partnerId) {
+            const partner = businessPartners.find(p => p.id === partnerId);
+            const index = selectedPartners.findIndex(p => p.id === partnerId);
+            
+            if (index > -1) {
+                selectedPartners.splice(index, 1);
+            } else {
+                selectedPartners.push(partner);
+            }
+            
+            renderPartnersList();
+        }
+
+        function confirmPartners() {
+            const container = document.getElementById('selectedPartnersList');
+            if (selectedPartners.length > 0) {
+                container.innerHTML = selectedPartners.map(p => `
+                    <div style="display: inline-block; background: var(--bg-tertiary); border: 1px solid var(--border-primary); padding: 0.35rem 0.75rem; border-radius: 6px; font-size: 0.75rem; margin: 0.25rem;">
+                        <div style="font-weight: 700;">${p.name}</div>
+                        <div style="font-size: 0.7em; opacity: 0.7;">${p.company}</div>
+                    </div>
+                `).join('');
+            } else {
+                container.innerHTML = '';
+            }
+            hidePartnerSelectionModal();
+        }
+
+        // Trip finalization
+        function showEndTripModal() {
+            document.getElementById('endTripModal').classList.remove('hidden');
+        }
+
+        function hideEndTripModal() {
+            document.getElementById('endTripModal').classList.add('hidden');
+        }
+
+        async function finalizeTrip() {
+            const employeeName = document.getElementById('employeeName').value;
+            const projectDescription = document.getElementById('projectDescription').value;
+            const isInternational = document.getElementById('isInternational').checked;
+
+            if (!employeeName || !projectDescription) {
+                showNotification('Fehler', 'Bitte Name und Projekt/Grund eingeben', 'warning');
+                return;
+            }
+
+            const report = generateReport(employeeName, projectDescription, isInternational);
+            
+            // Save as file
+            const blob = new Blob([report], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            const filename = `Reisekostenabrechnung_${employeeName}_${new Date().toISOString().split('T')[0]}.txt`;
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+
+            // Send email
+            sendEmailReport(employeeName, projectDescription, report, filename);
+
+            currentTrip.active = false;
+            await saveTrip();
+            
+            hideEndTripModal();
+            goToDashboard();
+            showNotification('Reise abgeschlossen', 'Abrechnung wurde erstellt und per Email gesendet', 'success');
+        }
+
+        function sendEmailReport(employeeName, project, reportContent, filename) {
+            const recipient = 'ivan.stupalo@enertechsolutions.hr';
+            const subject = `Reisekostenabrechnung - ${employeeName} - ${project}`;
+            
+            // Create summary for email body
+            const summary = `
+Reisekostenabrechnung
+
+Mitarbeiter: ${employeeName}
+Projekt: ${project}
+Reise: ${currentTrip.name}
+Zeitraum: ${new Date(currentTrip.startTime).toLocaleDateString('de-DE')} - ${new Date().toLocaleDateString('de-DE')}
+
+Belege: ${currentTrip.receipts.length}
+Gesamtsumme: ${currentTrip.receipts.reduce((sum, r) => sum + r.bruttobetrag, 0).toFixed(2)}€
+
+Die vollständige Abrechnung wurde als Datei heruntergeladen: ${filename}
+
+---
+
+VOLLSTÄNDIGE ABRECHNUNG:
+
+${reportContent}
+            `.trim();
+
+            // Create mailto link
+            const mailtoLink = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(summary)}`;
+            
+            // Try to open email client
+            try {
+                window.location.href = mailtoLink;
+                showNotification('Email-Client geöffnet', 'Bitte senden Sie die Email ab', 'info');
+            } catch (error) {
+                console.error('Could not open email client:', error);
+                
+                // Fallback: Show copy button
+                showEmailFallback(recipient, subject, summary);
+            }
+        }
+
+        function showEmailFallback(recipient, subject, body) {
+            const modal = document.createElement('div');
+            modal.className = 'modal';
+            modal.innerHTML = `
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3 class="modal-title">Email-Inhalt kopieren</h3>
+                        <button class="close-btn" onclick="this.closest('.modal').remove()">×</button>
+                    </div>
+                    <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                        Email-Client konnte nicht geöffnet werden. Kopieren Sie die Daten und senden Sie manuell:
+                    </p>
+                    <div style="background: var(--bg-tertiary); border: 1px solid var(--border-primary); border-radius: 8px; padding: 1rem; margin-bottom: 1rem;">
+                        <div style="margin-bottom: 0.5rem;"><strong>An:</strong> ${recipient}</div>
+                        <div style="margin-bottom: 0.5rem;"><strong>Betreff:</strong> ${subject}</div>
+                    </div>
+                    <textarea readonly class="input" style="min-height: 300px; font-size: 0.875rem; font-family: monospace;">${body}</textarea>
+                    <button class="btn btn-primary" style="width: 100%;" onclick="navigator.clipboard.writeText(\`${body.replace(/`/g, '\\`')}\`); showNotification('Kopiert', 'Inhalt wurde in die Zwischenablage kopiert', 'success'); this.closest('.modal').remove();">
+                        <span>📋</span>
+                        <span>In Zwischenablage kopieren</span>
+                    </button>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        function generateReport(name, project, international) {
+            const start = new Date(currentTrip.startTime);
+            const end = new Date();
+            const days = Math.floor((end - start) / (1000 * 60 * 60 * 24));
+            
+            const rate = perDiemRates[currentTrip.destination] || perDiemRates['Deutschland'];
+            const perDiem = rate.fullDay * days;
+            
+            const total = currentTrip.receipts.reduce((sum, r) => sum + r.bruttobetrag, 0);
+
+            return `REISEKOSTENABRECHNUNG ${international ? 'AUSLAND' : 'INLAND'}
+Erstellt am: ${new Date().toLocaleDateString('de-DE')}
+
+═══════════════════════════════════════════════════════════════
+
+ALLGEMEINE ANGABEN
+
+Name: ${name || 'Nicht angegeben'}
+Projekt: ${project || 'Nicht angegeben'}
+Von: ${currentTrip.startLocation}
+Nach: ${currentTrip.destination || 'Nicht angegeben'}
+
+Beginn: ${start.toLocaleDateString('de-DE')} ${start.toLocaleTimeString('de-DE', {hour: '2-digit', minute: '2-digit'})}
+Ende: ${end.toLocaleDateString('de-DE')} ${end.toLocaleTimeString('de-DE', {hour: '2-digit', minute: '2-digit'})}
+
+═══════════════════════════════════════════════════════════════
+
+VERPFLEGUNGSPAUSCHALEN
+
+Dauer: ${days} Tage
+Tagessatz: ${rate.fullDay}€
+Gesamt: ${perDiem.toFixed(2)}€
+
+═══════════════════════════════════════════════════════════════
+
+BELEGE (${currentTrip.receipts.length} Stück)
+
+${currentTrip.receipts.map((r, i) => `${i+1}. ${r.haendler} [${r.fileType === 'pdf' ? 'PDF' : r.fileType === 'word' ? 'Word' : 'Foto'}]
+   ${new Date(r.datum).toLocaleDateString('de-DE')} - ${r.ort}
+   Brutto: ${r.bruttobetrag.toFixed(2)}€ | Netto: ${r.nettobetrag.toFixed(2)}€ | MwSt (${r.mwst_satz}%): ${r.mwstBetrag.toFixed(2)}€${r.partners && r.partners.length > 0 ? `
+   Partner: ${r.partners.map(p => `${p.name} (${p.company}${p.position ? ', ' + p.position : ''})`).join(', ')}` : ''}`).join('\n\n')}
+
+═══════════════════════════════════════════════════════════════
+
+ZUSAMMENFASSUNG
+
+Gesamtsumme Belege (Brutto): ${total.toFixed(2)}€
+Verpflegungspauschale: ${perDiem.toFixed(2)}€
+
+GESAMTBETRAG: ${(total + perDiem).toFixed(2)}€
+
+═══════════════════════════════════════════════════════════════`;
+        }
+
+        function showUserSettings() {
+            document.getElementById('settingsUserName').value = currentUser;
+            document.getElementById('notificationsEnabled').checked = notificationsEnabled;
+            document.getElementById('userSettingsModal').classList.remove('hidden');
+        }
+
+        function hideUserSettings() {
+            document.getElementById('userSettingsModal').classList.add('hidden');
+        }
+
+        function saveUserSettings() {
+            const name = document.getElementById('settingsUserName').value.trim();
+            if (!name) {
+                showNotification('Fehler', 'Bitte Namen eingeben', 'warning');
+                return;
+            }
+
+            currentUser = name;
+            notificationsEnabled = document.getElementById('notificationsEnabled').checked;
+            
+            localStorage.setItem('currentUser', currentUser);
+            localStorage.setItem('notificationsEnabled', notificationsEnabled);
+            
+            document.getElementById('userName').textContent = currentUser;
+            document.getElementById('userAvatar').textContent = currentUser.charAt(0).toUpperCase();
+            
+            hideUserSettings();
+            requestNotificationPermission();
+        }
+
+        function showQuickAdd() {
+            if (currentProject) {
+                showNewTaskModal();
+            } else {
+                showNewProjectModal();
+            }
+        }
+
+        // Initialize on load
+        init();
+    </script>
+</body>
+</html>
